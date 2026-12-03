@@ -1,0 +1,302 @@
+/* DUELO DE SABERES · estilos
+   Los colores y las fuentes se cambian aquí arriba, en :root. */
+
+:root {
+  /* Pizarrón de clase */
+  --pizarron: #1f3b35;
+  --pizarron-oscuro: #172e29;
+  --tiza: #f3f0e6;
+  --tiza-suave: #bfcdc5;
+  --madera: #b98a52;
+  --acierto: #7ee0a6;
+  --error: #ff9a8f;
+  --resalte: #ffd166;
+
+  --fuente-titulo: "Caveat Brush", "Comic Sans MS", cursive;
+  --fuente-texto: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  padding: 12px;
+  background: var(--pizarron-oscuro);
+  color: var(--tiza);
+  font-family: var(--fuente-texto);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+:focus-visible {
+  outline: 3px solid var(--resalte);
+  outline-offset: 2px;
+}
+
+#app {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px;
+  background: var(--pizarron);
+  border: 6px solid var(--madera);
+  border-radius: 14px;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.25);
+}
+
+/* ───────── Cabecera ───────── */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+}
+.logo {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: 2.3rem;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.sala-etiqueta { margin: 0; color: var(--tiza-suave); }
+.sala-etiqueta strong { letter-spacing: 0.15em; color: var(--tiza); }
+
+.lema { margin: 0 0 16px; color: var(--tiza-suave); text-wrap: balance; }
+
+/* ───────── Formularios y botones ───────── */
+.tarjeta {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+}
+.centrado { text-align: center; justify-items: center; }
+.centrado .fila { width: 100%; }
+
+label { font-weight: 700; }
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid var(--tiza-suave);
+  border-radius: 10px;
+  color: var(--tiza);
+  font: inherit;
+  font-size: 17px;
+}
+input::placeholder { color: rgba(243, 240, 230, 0.45); }
+#codigo { text-transform: uppercase; letter-spacing: 0.2em; text-align: center; }
+
+.fila { display: flex; gap: 8px; }
+
+.boton {
+  padding: 12px 18px;
+  background: var(--tiza);
+  border: 2px solid var(--tiza);
+  border-radius: 10px;
+  color: var(--pizarron-oscuro);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.boton:hover:not(:disabled) { background: #fff; }
+.boton:disabled { opacity: 0.5; cursor: default; }
+.boton-claro { background: transparent; color: var(--tiza); }
+.boton-claro:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+.boton-grande { font-size: 1.2rem; padding: 14px 26px; }
+
+.separador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 0;
+  color: var(--tiza-suave);
+  font-size: 0.9rem;
+}
+.separador::before, .separador::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.error { margin: 0; color: var(--error); font-weight: 700; }
+
+.codigo-grande {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: 4.5rem;
+  letter-spacing: 0.15em;
+  line-height: 1;
+}
+.esperando { margin: 0; color: var(--tiza-suave); }
+
+/* ───────── Marcador ───────── */
+.marcador {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.jugador {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 2px solid transparent;
+  border-radius: 12px;
+}
+.jugador.turno { border-color: var(--resalte); }
+.jugador-nombre {
+  overflow: hidden;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jugador-puntos { font-family: var(--fuente-titulo); font-size: 2rem; line-height: 1; }
+.jugador-estado { min-height: 1.3em; color: var(--tiza-suave); font-size: 0.85rem; }
+.ronda {
+  align-self: center;
+  color: var(--tiza-suave);
+  font-family: var(--fuente-titulo);
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+/* ───────── Ruleta ───────── */
+.zona-ruleta { display: grid; justify-items: center; gap: 12px; }
+.ruleta-caja { position: relative; width: min(100%, 340px); }
+.ruleta-caja canvas { display: block; width: 100%; height: auto; }
+.puntero {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 30px solid var(--tiza);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+  transform: translateX(-50%);
+}
+.mensaje-ruleta {
+  min-height: 1.5em;
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+/* ───────── Pregunta ───────── */
+.zona-pregunta { display: grid; gap: 12px; }
+.pregunta-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.etiqueta-categoria {
+  padding: 4px 14px;
+  border-radius: 999px;
+  color: var(--pizarron-oscuro);
+  font-weight: 800;
+}
+.tiempo-texto { font-family: var(--fuente-titulo); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+
+.barra { height: 10px; overflow: hidden; background: rgba(0, 0, 0, 0.3); border-radius: 999px; }
+.barra-relleno {
+  width: 100%;
+  height: 100%;
+  background: var(--acierto);
+  transition: width 0.1s linear;
+}
+.barra-relleno.poco { background: var(--error); }
+
+.texto-pregunta {
+  margin: 4px 0;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.opciones { display: grid; gap: 10px; }
+.opcion {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px solid var(--tiza-suave);
+  border-radius: 12px;
+  color: var(--tiza);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.opcion:disabled { cursor: default; }
+.opcion:hover:not(:disabled) { border-color: var(--resalte); }
+.letra {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--tiza);
+  border-radius: 50%;
+  color: var(--pizarron-oscuro);
+  font-family: var(--fuente-titulo);
+  font-size: 1.2rem;
+}
+.marca { min-width: 1em; font-size: 1.4rem; font-weight: 800; }
+.opcion.elegida { border-color: var(--resalte); background: rgba(255, 209, 102, 0.16); }
+.opcion.correcta { border-color: var(--acierto); background: rgba(126, 224, 166, 0.18); }
+.opcion.correcta .marca { color: var(--acierto); }
+.opcion.incorrecta { border-color: var(--error); background: rgba(255, 154, 143, 0.16); }
+.opcion.incorrecta .marca { color: var(--error); }
+.opcion.atenuada { opacity: 0.55; }
+
+.mensaje-pregunta { min-height: 1.4em; margin: 0; color: var(--tiza-suave); }
+
+.resultado { display: grid; gap: 8px; padding: 12px 14px; background: rgba(0, 0, 0, 0.2); border-radius: 12px; }
+.lista-puntos { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.explicacion { margin: 0; color: var(--tiza-suave); }
+
+/* ───────── Final ───────── */
+.titulo-fin { margin: 0; font-family: var(--fuente-titulo); font-weight: 400; font-size: 2.6rem; line-height: 1.1; }
+.puntos-finales { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 1.2rem; }
+
+/* ───────── Aviso ───────── */
+.aviso {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 50%;
+  z-index: 20;
+  max-width: calc(100% - 24px);
+  padding: 8px 16px;
+  background: var(--resalte);
+  border-radius: 0 0 10px 10px;
+  color: var(--pizarron-oscuro);
+  font-weight: 800;
+  transform: translateX(-50%);
+}
+
+/* ───────── Pantallas angostas ───────── */
+@media (max-width: 440px) {
+  body { padding: 6px; }
+  #app { padding: 12px; border-width: 5px; }
+  .logo { font-size: 1.9rem; }
+  .marcador { grid-template-columns: 1fr 1fr; }
+  .ronda { grid-column: 1 / -1; order: -1; }
+  .codigo-grande { font-size: 3.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra-relleno { transition: none; }
+}

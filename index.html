@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duelo de Saberes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Nunito:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div id="aviso" class="aviso" role="status" hidden></div>
+
+  <main id="app">
+    <header class="cabecera">
+      <h1 class="logo">Duelo de Saberes</h1>
+      <p class="sala-etiqueta" id="etiqueta-sala" hidden>Sala <strong id="codigo-sala"></strong></p>
+    </header>
+
+    <!-- 1. INICIO: crear una sala o entrar a la de un amigo -->
+    <section id="pantalla-inicio" class="pantalla">
+      <p class="lema">Dos jugadores, una ruleta y muchas preguntas. Gana quien sepa más.</p>
+      <form id="form-inicio" class="tarjeta" autocomplete="off">
+        <label for="nombre">Tu nombre</label>
+        <input id="nombre" name="nombre" maxlength="20" placeholder="Por ejemplo: Ana">
+        <button type="button" id="btn-crear" class="boton">Crear sala nueva</button>
+
+        <p class="separador"><span>o entra a la sala de un amigo</span></p>
+
+        <label for="codigo">Código de la sala</label>
+        <div class="fila">
+          <input id="codigo" name="codigo" maxlength="4" placeholder="ABCD" autocapitalize="characters" spellcheck="false">
+          <button type="button" id="btn-unirse" class="boton boton-claro">Unirme</button>
+        </div>
+        <p id="error-inicio" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- 2. ESPERA: el primer jugador espera a su rival -->
+    <section id="pantalla-espera" class="pantalla" hidden>
+      <div class="tarjeta centrado">
+        <p>Comparte este código con tu rival</p>
+        <p class="codigo-grande" id="codigo-grande"></p>
+        <label for="enlace">O envíale este enlace</label>
+        <div class="fila">
+          <input id="enlace" readonly>
+          <button type="button" id="btn-copiar" class="boton boton-claro">Copiar</button>
+        </div>
+        <p class="esperando">Esperando que se una otro jugador…</p>
+      </div>
+    </section>
+
+    <!-- 3. JUEGO: marcador, ruleta y pregunta -->
+    <section id="pantalla-juego" class="pantalla" hidden>
+      <div class="marcador">
+        <div class="jugador" id="jugador-0">
+          <span class="jugador-nombre"></span>
+          <span class="jugador-puntos">0</span>
+          <span class="jugador-estado"></span>
+        </div>
+        <div class="ronda" id="info-ronda"></div>
+        <div class="jugador" id="jugador-1">
+          <span class="jugador-nombre"></span>
+          <span class="jugador-puntos">0</span>
+          <span class="jugador-estado"></span>
+        </div>
+      </div>
+
+      <div id="zona-ruleta" class="zona-ruleta">
+        <div class="ruleta-caja">
+          <span class="puntero" aria-hidden="true"></span>
+          <canvas id="ruleta" width="340" height="340" aria-label="Ruleta de categorías"></canvas>
+        </div>
+        <p id="mensaje-ruleta" class="mensaje-ruleta" aria-live="polite"></p>
+        <button type="button" id="btn-girar" class="boton boton-grande">¡Girar la ruleta!</button>
+      </div>
+
+      <div id="zona-pregunta" class="zona-pregunta" hidden>
+        <div class="pregunta-cabecera">
+          <span id="etiqueta-categoria" class="etiqueta-categoria"></span>
+          <span id="tiempo-texto" class="tiempo-texto"></span>
+        </div>
+        <div class="barra"><div id="barra-tiempo" class="barra-relleno"></div></div>
+        <h2 id="texto-pregunta" class="texto-pregunta"></h2>
+        <div id="opciones" class="opciones"></div>
+        <p id="mensaje-pregunta" class="mensaje-pregunta" aria-live="polite"></p>
+        <div id="resultado" class="resultado" hidden>
+          <ul id="lista-puntos" class="lista-puntos"></ul>
+          <p id="explicacion" class="explicacion"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FIN: ganador y revancha -->
+    <section id="pantalla-fin" class="pantalla" hidden>
+      <div class="tarjeta centrado">
+        <h2 id="titulo-fin" class="titulo-fin"></h2>
+        <ul id="puntos-finales" class="puntos-finales"></ul>
+        <button type="button" id="btn-revancha" class="boton">Jugar otra vez</button>
+        <button type="button" id="btn-salir" class="boton boton-claro">Salir</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="juego.js"></script>
+</body>
+</html>

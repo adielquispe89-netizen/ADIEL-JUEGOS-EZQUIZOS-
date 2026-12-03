@@ -1,0 +1,14 @@
+{
+  "name": "duelo-de-saberes",
+  "version": "1.0.0",
+  "description": "Juego educativo de preguntas para 2 jugadores por internet, con ruleta.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
